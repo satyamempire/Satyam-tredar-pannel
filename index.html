@@ -1,77 +1,275 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SATYAM TREDAR PANNEL</title>
 <style>
-:root{--gold:#e8bd58;--bg:#080808;--card:#151515}*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:#fff;font-family:Arial,sans-serif}header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 6%;background:#111;border-bottom:1px solid #9c762d;flex-wrap:wrap}
-.logo,h1,.heading{color:var(--gold)}.logo{font-weight:bold;font-size:20px}nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}a{color:white;text-decoration:none}
+:root{--gold:#e8bd58;--bg:#080808;--card:#151515}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:white;font-family:Arial,sans-serif}
+.logo,h1,h2,h3{color:var(--gold)}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 6%;background:#111;border-bottom:1px solid #9c762d;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:bold}
+nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+a{color:white;text-decoration:none}
 button{background:linear-gradient(135deg,#f7d77d,#b88627);border:0;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer;color:#111}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#171717;color:white;border:1px solid #8b6a2d;border-radius:6px}
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 30%,#44300e,#080808 65%)}
+.loginBox{width:100%;max-width:410px;background:#151515;border:1px solid var(--gold);border-radius:16px;padding:28px;box-shadow:0 0 30px #000}
+.loginBox h1{text-align:center;font-size:25px;margin-bottom:8px}
+.loginBox .sub{text-align:center;color:#aaa;margin-bottom:22px;font-size:14px}
+.loginBox button{width:100%;margin-top:12px}
+.switch{background:transparent;color:var(--gold);border:1px solid #8b6a2d}
+#authMessage{color:var(--gold);min-height:24px;margin-top:14px;font-size:14px;overflow-wrap:anywhere}
+#loading{min-height:100vh;display:flex;align-items:center;justify-content:center;color:var(--gold)}
 .hero{padding:75px 7%;min-height:390px;display:flex;align-items:center;background:radial-gradient(circle at 80% 50%,#44300e,#080808 60%)}
-.hero h1{font-size:clamp(32px,6vw,50px);margin-bottom:18px}.hero p{color:#ccc;line-height:1.8;max-width:560px;margin-bottom:24px}
-section{padding:52px 7%}.heading{text-align:center;font-size:30px;margin-bottom:30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card,.panel{background:var(--card);border:1px solid #493919;border-radius:14px;padding:23px;text-align:center}.card h3{color:var(--gold);margin:10px 0}.card p{color:#bbb;line-height:1.7;font-size:14px}
-.price{font-size:25px;color:var(--gold);margin:15px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
-.stat{background:#1b1b1b;padding:18px;border-radius:10px;color:#bbb}.stat b{display:block;color:var(--gold);font-size:22px;margin-top:8px}
-input,textarea{width:100%;padding:12px;margin:8px 0;background:#171717;color:white;border:1px solid #8b6a2d;border-radius:6px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:5;align-items:center;justify-content:center;padding:15px}.modalbox{background:#151515;border:1px solid var(--gold);padding:25px;border-radius:14px;width:100%;max-width:390px}.close{float:right;cursor:pointer;color:var(--gold);font-size:24px}
-#notice{color:var(--gold);margin-top:12px;min-height:20px}footer{text-align:center;background:#111;padding:28px;color:#aaa;border-top:1px solid #493919}
-@media(max-width:600px){header{padding:16px 5%}nav{width:100%}.hero{padding:55px 7%}}
+.hero h1{font-size:clamp(32px,6vw,50px);margin-bottom:18px}
+.hero p{color:#ccc;line-height:1.8;max-width:560px;margin-bottom:24px}
+section{padding:52px 7%}
+.heading{text-align:center;font-size:30px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card,.panel{background:var(--card);border:1px solid #493919;border-radius:14px;padding:23px;text-align:center}
+.card h3{margin:10px 0}
+.card p{color:#bbb;line-height:1.7;font-size:14px}
+.price{font-size:25px;color:var(--gold);margin:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.stat{background:#1b1b1b;padding:18px;border-radius:10px;color:#bbb}
+.stat b{display:block;color:var(--gold);font-size:22px;margin-top:8px}
+footer{text-align:center;background:#111;padding:28px;color:#aaa;border-top:1px solid #493919}
+@media(max-width:600px){
+ header{padding:16px 5%}
+ nav{width:100%}
+ .hero{padding:55px 7%}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">👑 SATYAM TREDAR PANNEL</div><nav>
-<a href="#home">Home</a><a href="#services">Services</a><a href="#vip">VIP</a><a href="#wallet">Wallet</a><a href="#reviews">Reviews</a>
-<button onclick="showAuth()">Login / Register</button></nav></header>
-<div class="hero" id="home"><div><h1>WELCOME TO<br>SATYAM TREDAR PANNEL</h1>
-<p>Your Success, Our Priority. Explore services, membership benefits, offers and your customer account.</p>
-<button onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">GET STARTED →</button></div></div>
-<section id="services"><h2 class="heading">OUR SERVICES</h2><div class="grid">
-<div class="card"><h3>⚡ Premium Services</h3><p>Explore premium services and available offers.</p></div>
-<div class="card"><h3>🎁 Special Offers</h3><p>Discover exclusive deals and promotions.</p></div>
-<div class="card"><h3>💎 VIP Benefits</h3><p>Enjoy membership benefits and privileges.</p></div>
-<div class="card"><h3>🤝 Customer Support</h3><p>Get assistance whenever you need help.</p></div></div></section>
-<section id="vip"><h2 class="heading">VIP MEMBERSHIP</h2><div class="grid">
-<div class="card"><h3>🥈 SILVER</h3><p>Basic VIP benefits</p><div class="price">Price on request</div><button onclick="showAuth()">Login to continue</button></div>
-<div class="card"><h3>🥇 GOLD</h3><p>Exclusive Gold benefits</p><div class="price">Price on request</div><button onclick="showAuth()">Login to continue</button></div>
-<div class="card"><h3>💎 DIAMOND</h3><p>Premium Diamond benefits</p><div class="price">Price on request</div><button onclick="showAuth()">Login to continue</button></div></div></section>
-<section id="wallet"><h2 class="heading">CUSTOMER WALLET</h2><div class="panel"><p>Sign in to view your wallet balance and transaction history.</p><div class="stats"><div class="stat">Wallet Balance<b>Login required</b></div><div class="stat">Referral Rewards<b>Login required</b></div><div class="stat">Transactions<b>Login required</b></div></div></div></section>
-<section id="reviews"><h2 class="heading">CUSTOMER REVIEWS</h2><div class="grid"><div class="card"><h3>⭐ Share Feedback</h3><p>Login is required before submitting a review.</p><button onclick="showAuth()">Login to review</button></div><div class="card"><h3>OUR PROMISE</h3><p>We value customer feedback and continuously work to improve.</p></div></div></section>
-<footer><h3 class="heading">👑 SATYAM TREDAR PANNEL</h3><p>Your Success, Our Priority</p><p style="margin-top:12px">© 2026 SATYAM TREDAR PANNEL. All Rights Reserved.</p></footer>
-<div class="modal" id="authModal"><div class="modalbox"><span class="close" onclick="hideAuth()">×</span><h2 class="heading" style="font-size:23px">ACCOUNT</h2>
-<div id="registerNameWrap"><input id="fullName" placeholder="Your Name"></div><input id="authEmail" type="email" placeholder="Email address"><input id="authPassword" type="password" placeholder="Password (minimum 6 characters)">
-<button onclick="registerUser()">Create Account</button> <button onclick="loginUser()">Login</button><p id="notice"></p><p style="color:#aaa;font-size:12px;margin-top:10px">Use your registered email and password. Admin accounts are assigned separately.</p></div></div>
+
+<div id="loading">Loading SATYAM TREDAR PANNEL...</div>
+
+<!-- FIRST SCREEN: LOGIN / REGISTER -->
+<div id="loginPage" style="display:none">
+ <div class="loginBox">
+  <h1>👑 SATYAM TREDAR PANNEL</h1>
+  <p class="sub">Welcome! Login to continue</p>
+
+  <div id="nameArea" style="display:none">
+   <input id="fullName" placeholder="Your Full Name">
+  </div>
+
+  <input id="authEmail" type="email" placeholder="Email Address" autocomplete="email">
+  <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+
+  <button id="loginButton" onclick="loginUser()">LOGIN</button>
+  <button id="registerButton" class="switch" onclick="registerUser()">CREATE NEW ACCOUNT</button>
+
+  <p id="authMessage"></p>
+  <p style="color:#888;font-size:12px;text-align:center;margin-top:12px">
+   Secure Customer Login
+  </p>
+ </div>
+</div>
+
+<!-- SECOND SCREEN: MAIN WEBSITE -->
+<div id="siteApp" style="display:none">
+
+<header>
+ <div class="logo">👑 SATYAM TREDAR PANNEL</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#vip">VIP</a>
+  <a href="#wallet">Wallet</a>
+  <a href="#reviews">Reviews</a>
+  <button onclick="logoutUser()">LOGOUT</button>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div>
+  <h1>WELCOME TO<br>SATYAM TREDAR PANNEL</h1>
+  <p>Your Success, Our Priority. Explore services, membership benefits, offers and your customer account.</p>
+  <button onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">
+   GET STARTED →
+  </button>
+ </div>
+</div>
+
+<section id="services">
+ <h2 class="heading">OUR SERVICES</h2>
+ <div class="grid">
+  <div class="card"><h3>⚡ Premium Services</h3><p>Explore premium services and available offers.</p></div>
+  <div class="card"><h3>🎁 Special Offers</h3><p>Discover exclusive deals and promotions.</p></div>
+  <div class="card"><h3>💎 VIP Benefits</h3><p>Enjoy membership benefits and privileges.</p></div>
+  <div class="card"><h3>🤝 Customer Support</h3><p>Get assistance whenever you need help.</p></div>
+ </div>
+</section>
+
+<section id="vip">
+ <h2 class="heading">VIP MEMBERSHIP</h2>
+ <div class="grid">
+  <div class="card"><h3>🥈 SILVER</h3><p>Basic VIP benefits</p><div class="price">Price on request</div><button onclick="alert('VIP Silver selected')">SELECT PLAN</button></div>
+  <div class="card"><h3>🥇 GOLD</h3><p>Exclusive Gold benefits</p><div class="price">Price on request</div><button onclick="alert('VIP Gold selected')">SELECT PLAN</button></div>
+  <div class="card"><h3>💎 DIAMOND</h3><p>Premium Diamond benefits</p><div class="price">Price on request</div><button onclick="alert('VIP Diamond selected')">SELECT PLAN</button></div>
+ </div>
+</section>
+
+<section id="wallet">
+ <h2 class="heading">CUSTOMER WALLET</h2>
+ <div class="panel">
+  <p>Welcome to your customer wallet.</p>
+  <div class="stats">
+   <div class="stat">Wallet Balance<b>₹0</b></div>
+   <div class="stat">Referral Rewards<b>₹0</b></div>
+   <div class="stat">Transactions<b>0</b></div>
+  </div>
+ </div>
+</section>
+
+<section id="reviews">
+ <h2 class="heading">CUSTOMER REVIEWS</h2>
+ <div class="grid">
+  <div class="card"><h3>⭐ Share Feedback</h3><p>Thank you for being our customer.</p></div>
+  <div class="card"><h3>OUR PROMISE</h3><p>We value customer feedback and continuously work to improve.</p></div>
+ </div>
+</section>
+
+<footer>
+ <h3 class="heading">👑 SATYAM TREDAR PANNEL</h3>
+ <p>Your Success, Our Priority</p>
+ <p style="margin-top:12px">© 2026 SATYAM TREDAR PANNEL. All Rights Reserved.</p>
+</footer>
+
+</div>
+
 <script type="module">
-import {auth,db,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,doc,getDoc,setDoc,serverTimestamp} from './firebase.js';
-const $=id=>document.getElementById(id);
-window.showAuth=()=>{$('authModal').style.display='flex';$('notice').textContent='';};
-window.hideAuth=()=>{$('authModal').style.display='none';};
-const message=t=>$('notice').textContent=t;
-window.registerUser=async()=>{
- const name=$('fullName').value.trim(),email=$('authEmail').value.trim(),password=$('authPassword').value;
- if(!name||!email||password.length<6){message('Name, valid email and password (6+ characters) are required.');return;}
- try{
-  const cred=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,'users',cred.user.uid),{name,email,role:'customer',status:'active',createdAt:serverTimestamp()});
-  message('Account created successfully. You are now signed in.');
-  setTimeout(hideAuth,900);
- }catch(e){message(e.message);}
-};
+import {
+ auth, db, onAuthStateChanged,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut, doc, getDoc, setDoc, serverTimestamp
+} from './firebase.js';
+
+const $ = id => document.getElementById(id);
+
+function showLogin(message=''){
+ $('loading').style.display='none';
+ $('siteApp').style.display='none';
+ $('loginPage').style.display='flex';
+ $('authMessage').textContent=message;
+}
+
+function showWebsite(){
+ $('loading').style.display='none';
+ $('loginPage').style.display='none';
+ $('siteApp').style.display='block';
+}
+
 window.loginUser=async()=>{
- const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ const email=$('authEmail').value.trim();
+ const password=$('authPassword').value;
+ if(!email||!password){
+  $('authMessage').textContent='Enter your email and password.';
+  return;
+ }
+ $('authMessage').textContent='Please wait...';
  try{
   await signInWithEmailAndPassword(auth,email,password);
-  const snap=await getDoc(doc(db,'users',auth.currentUser.uid));
-  if(!snap.exists()){await signOut(auth);message('Profile not found. Contact support.');return;}
-  const data=snap.data();
-  if(data.status!=='active'){await signOut(auth);message('Your account is not active.');return;}
-  if(data.role==='superadmin'){location.href='admin.html';return;}
-  message('Customer login successful.');
-  setTimeout(hideAuth,700);
- }catch(e){message(e.message);}
+ }catch(error){
+  $('authMessage').textContent=error.message;
+ }
 };
+
+window.registerUser=async()=>{
+ const name=$('fullName').value.trim();
+ const email=$('authEmail').value.trim();
+ const password=$('authPassword').value;
+
+ if(!$('nameArea').style.display || $('nameArea').style.display==='none'){
+  $('nameArea').style.display='block';
+  $('loginButton').style.display='none';
+  $('authMessage').textContent='Enter your name, email and password, then tap Create Account again.';
+  return;
+ }
+
+ if(!name||!email||password.length<6){
+  $('authMessage').textContent='Enter your name, valid email and password (minimum 6 characters).';
+  return;
+ }
+
+ $('authMessage').textContent='Creating account...';
+
+ try{
+  const cred=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,'users',cred.user.uid),{
+   name:name,
+   email:email,
+   role:'customer',
+   status:'active',
+   createdAt:serverTimestamp()
+  });
+ }catch(error){
+  $('authMessage').textContent=error.message;
+ }
+};
+
+window.logoutUser=async()=>{
+ try{
+  await signOut(auth);
+ }catch(error){
+  alert(error.message);
+ }
+};
+
 onAuthStateChanged(auth,async user=>{
- if(user){const snap=await getDoc(doc(db,'users',user.uid));if(snap.exists()&&snap.data().role==='superadmin'&&snap.data().status==='active'){/* Admin can open admin.html */}}
+ if(!user){
+  $('nameArea').style.display='none';
+  $('loginButton').style.display='block';
+  showLogin();
+  return;
+ }
+
+ try{
+  const snap=await getDoc(doc(db,'users',user.uid));
+
+  if(!snap.exists()){
+   await signOut(auth);
+   showLogin('Your account profile was not found. Please contact support.');
+   return;
+  }
+
+  const data=snap.data();
+
+  if(data.status!=='active'){
+   await signOut(auth);
+   showLogin('Your account is not active. Please contact support.');
+   return;
+  }
+
+  if(data.role==='superadmin'){
+   location.replace('admin.html');
+   return;
+  }
+
+  if(data.role!=='customer'){
+   await signOut(auth);
+   showLogin('Account access is not permitted.');
+   return;
+  }
+
+  showWebsite();
+
+ }catch(error){
+  $('loading').style.display='none';
+  $('loginPage').style.display='flex';
+  $('siteApp').style.display='none';
+  $('authMessage').textContent='Could not verify account: '+error.message;
+ }
 });
-</script></body></html>
+</script>
+
+</body>
+ </html>
+ 
