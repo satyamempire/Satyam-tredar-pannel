@@ -1,26 +1,352 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SATYAM TREDAR PANNEL | Admin</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SATYAM TREDAR PANNEL | Super Admin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080808;color:#fff;font:15px Arial;padding:20px}.wrap{max-width:950px;margin:auto}.top,.box{background:#151515;border:1px solid #806027;border-radius:12px;padding:20px;margin-bottom:16px}.gold{color:#e8bd58}button{background:linear-gradient(135deg,#f7d77d,#b88627);border:0;padding:11px 16px;border-radius:6px;font-weight:bold;margin:5px;cursor:pointer}input{padding:12px;background:#111;color:white;border:1px solid #806027;border-radius:6px;width:100%;margin:7px 0}#msg{color:#e8bd58;white-space:pre-wrap}.muted{color:#aaa}
-</style></head><body><div class="wrap">
-<div class="top"><h1 class="gold">👑 SATYAM TREDAR PANNEL — SUPER ADMIN</h1><p class="muted">Secure administrator dashboard</p></div>
-<div class="box" id="loading">Checking your account...</div>
-<div class="box" id="dashboard" hidden><h2 class="gold">Welcome, <span id="adminName">Admin</span></h2><p id="adminEmail"></p><p class="muted">You are signed in as Super Admin.</p><button id="logout">Logout</button>
-<h3 class="gold">Website data overview</h3><p class="muted">Dashboard sections can be connected as the matching website collections and server-side workflows are implemented.</p>
-<div id="msg"></div></div>
+:root{--gold:#e8bd58;--bg:#080808;--card:#151515}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font:15px Arial,sans-serif}
+.gold{color:var(--gold)}
+button{background:linear-gradient(135deg,#f7d77d,#b88627);border:0;padding:11px 16px;border-radius:6px;font-weight:bold;margin:5px;cursor:pointer;color:#111}
+input,select{padding:12px;background:#111;color:white;border:1px solid #806027;border-radius:6px;width:100%;margin:7px 0}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.box,.top{background:var(--card);border:1px solid #806027;border-radius:12px;padding:20px;margin-bottom:16px}
+.muted{color:#aaa}
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginBox{width:100%;max-width:400px;background:#151515;border:1px solid var(--gold);border-radius:15px;padding:25px}
+.loginBox h1{text-align:center;font-size:23px}
+.loginBox button{width:100%;margin:8px 0}
+#msg{color:var(--gold);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+#dashboard{display:none}
+.nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.nav button{background:#252525;color:var(--gold);border:1px solid #806027}
+.nav button.active{background:var(--gold);color:#111}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#202020;border:1px solid #493919;border-radius:10px;padding:18px}
+.stat b{display:block;color:var(--gold);font-size:23px;margin-top:9px}
+.item{background:#202020;border:1px solid #493919;padding:14px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.item button{font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:10px;border-bottom:1px solid #493919;text-align:left}
+.small{font-size:12px;color:#aaa}
+@media(max-width:600px){.wrap{padding:10px}.box,.top{padding:15px}table{font-size:12px}}
+</style>
+</head>
+<body>
+
+<div id="loginPage">
+ <div class="loginBox">
+  <h1 class="gold">👑 SATYAM TREDAR PANNEL</h1>
+  <p class="muted" style="text-align:center;margin:12px 0 20px">SUPER ADMIN LOGIN</p>
+  <input id="email" type="email" placeholder="Admin Email Address">
+  <input id="password" type="password" placeholder="Admin Password">
+  <button id="loginBtn" onclick="adminLogin()">ADMIN LOGIN</button>
+  <p id="msg"></p>
+  <p class="small" style="text-align:center;margin-top:15px">Authorized Super Admin Only</p>
+ </div>
 </div>
+
+<div id="dashboard">
+ <div class="wrap">
+  <div class="top">
+   <h1 class="gold">👑 SUPER ADMIN PANEL</h1>
+   <p class="muted">SATYAM TREDAR PANNEL</p>
+   <p id="adminInfo" style="margin-top:10px"></p>
+   <button onclick="adminLogout()">LOGOUT</button>
+  </div>
+
+  <div class="nav">
+   <button class="active" onclick="openPage('home',this)">Dashboard</button>
+   <button onclick="openPage('services',this)">Services</button>
+   <button onclick="openPage('orders',this)">Orders</button>
+   <button onclick="openPage('customers',this)">Customers</button>
+   <button onclick="openPage('referral',this)">Referral</button>
+  </div>
+
+  <section id="home" class="page active">
+   <div class="box">
+    <h2 class="gold">Welcome, <span id="adminName">Admin</span></h2>
+    <p class="muted">You are logged in as Super Admin.</p>
+   </div>
+   <div class="grid">
+    <div class="stat">Total Services<b id="serviceCount">0</b></div>
+    <div class="stat">Total Orders<b id="orderCount">0</b></div>
+    <div class="stat">Customers<b id="customerCount">0</b></div>
+    <div class="stat">Referral Bonus<b>₹5 + ₹5</b></div>
+   </div>
+   <div class="box" style="margin-top:16px">
+    <h3 class="gold">Admin Instructions</h3>
+    <p class="muted">Add services, manage prices and view website data from the sections above.</p>
+   </div>
+  </section>
+
+  <section id="services" class="page">
+   <div class="box">
+    <h2 class="gold">MANAGE SERVICES</h2>
+    <input id="serviceName" placeholder="Service Name e.g. Instagram Followers">
+    <select id="servicePlatform">
+     <option value="Instagram">Instagram</option>
+     <option value="YouTube">YouTube</option>
+     <option value="Facebook">Facebook</option>
+    </select>
+    <input id="servicePrice" type="number" min="0" placeholder="Price in ₹">
+    <input id="serviceQuantity" type="number" min="1" placeholder="Quantity e.g. 1000">
+    <button onclick="addService()">ADD SERVICE</button>
+    <p id="serviceMsg" class="muted"></p>
+   </div>
+   <div class="box">
+    <h3 class="gold">AVAILABLE SERVICES</h3>
+    <div id="serviceList">Loading...</div>
+   </div>
+  </section>
+
+  <section id="orders" class="page">
+   <div class="box">
+    <h2 class="gold">CUSTOMER ORDERS</h2>
+    <div id="orderList">Loading...</div>
+   </div>
+  </section>
+
+  <section id="customers" class="page">
+   <div class="box">
+    <h2 class="gold">CUSTOMER ACCOUNTS</h2>
+    <div id="customerList">Loading...</div>
+   </div>
+  </section>
+
+  <section id="referral" class="page">
+   <div class="box">
+    <h2 class="gold">REFERRAL SETTINGS</h2>
+    <p class="muted">Referrer bonus</p>
+    <input id="referrerBonus" type="number" min="0" value="5">
+    <p class="muted">New customer bonus</p>
+    <input id="friendBonus" type="number" min="0" value="5">
+    <button onclick="saveReferral()">SAVE REFERRAL SETTINGS</button>
+    <p id="referralMsg" class="muted"></p>
+    <p class="small">Saving these values sets the bonus configuration. Actual wallet credits must be processed by a secure server-side referral workflow.</p>
+   </div>
+  </section>
+
+  <p id="globalMsg" class="muted"></p>
+ </div>
+</div>
+
 <script type="module">
-import {auth,db,onAuthStateChanged,signOut,doc,getDoc} from './firebase.js';
-const loading=document.getElementById('loading'),dashboard=document.getElementById('dashboard'),msg=document.getElementById('msg');
-onAuthStateChanged(auth,async user=>{
- if(!user){location.href='index.html';return;}
+import {
+ auth,db,signInWithEmailAndPassword,signOut,onAuthStateChanged,
+ doc,getDoc
+} from './firebase.js';
+
+import {
+ collection,getDocs,addDoc,deleteDoc,updateDoc,
+ setDoc,serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const $=id=>document.getElementById(id);
+let adminUser=null;
+
+function message(text){$('msg').textContent=text;}
+
+function showLogin(text=''){
+ $('dashboard').style.display='none';
+ $('loginPage').style.display='flex';
+ message(text);
+}
+
+function showDashboard(user,data){
+ adminUser=user;
+ $('loginPage').style.display='none';
+ $('dashboard').style.display='block';
+ $('adminName').textContent=data.name||'Super Admin';
+ $('adminInfo').textContent=user.email+' | SUPER ADMIN';
+ loadAll();
+}
+
+async function verifyAdmin(user){
+ const snap=await getDoc(doc(db,'users',user.uid));
+ if(!snap.exists())throw new Error('Admin profile not found.');
+ const data=snap.data();
+ if(data.role!=='superadmin'||data.status!=='active'){
+  throw new Error('Super Admin access required.');
+ }
+ return data;
+}
+
+window.adminLogin=async()=>{
+ const email=$('email').value.trim();
+ const password=$('password').value;
+ if(!email||!password){message('Enter admin email and password.');return;}
+ $('loginBtn').disabled=true;
+ message('Checking admin login...');
  try{
-  const snap=await getDoc(doc(db,'users',user.uid));
-  if(!snap.exists()||snap.data().role!=='superadmin'||snap.data().status!=='active'){await signOut(auth);loading.textContent='Access denied. Super Admin account required.';return;}
-  document.getElementById('adminName').textContent=snap.data().name||'Super Admin';
-  document.getElementById('adminEmail').textContent=user.email||'';
-  loading.hidden=true;dashboard.hidden=false;
- }catch(e){loading.textContent='Could not verify admin access: '+e.message;}
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  const data=await verifyAdmin(result.user);
+  showDashboard(result.user,data);
+ }catch(e){
+  if(auth.currentUser){
+   try{await signOut(auth);}catch(_){}
+  }
+  showLogin('Login failed: '+e.message);
+ }finally{
+  $('loginBtn').disabled=false;
+ }
+};
+
+window.adminLogout=async()=>{
+ try{await signOut(auth);}
+ catch(e){$('globalMsg').textContent=e.message;}
+ showLogin();
+};
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){showLogin();return;}
+ try{
+  const data=await verifyAdmin(user);
+  showDashboard(user,data);
+ }catch(e){
+  await signOut(auth);
+  showLogin('Access denied: '+e.message);
+ }
 });
-document.getElementById('logout').addEventListener('click',async()=>{await signOut(auth);location.href='index.html';});
-</script></body></html>
+
+window.openPage=(id,btn)=>{
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ $(id).classList.add('active');
+ btn.classList.add('active');
+ if(id==='services')loadServices();
+ if(id==='orders')loadOrders();
+ if(id==='customers')loadCustomers();
+ if(id==='referral')loadReferral();
+};
+
+async function loadAll(){
+ await Promise.all([loadServices(),loadOrders(),loadCustomers(),loadReferral()]);
+}
+
+window.addService=async()=>{
+ if(!adminUser)return;
+ const name=$('serviceName').value.trim();
+ const platform=$('servicePlatform').value;
+ const price=Number($('servicePrice').value);
+ const quantity=Number($('serviceQuantity').value);
+ if(!name||!Number.isFinite(price)||price<0||!Number.isInteger(quantity)||quantity<1){
+  $('serviceMsg').textContent='Enter service name, valid price and quantity.';
+  return;
+ }
+ try{
+  await addDoc(collection(db,'services'),{
+   name,platform,price,quantity,status:'active',
+   createdAt:serverTimestamp()
+  });
+  $('serviceName').value='';
+  $('servicePrice').value='';
+  $('serviceQuantity').value='';
+  $('serviceMsg').textContent='Service added successfully.';
+  await loadServices();
+ }catch(e){$('serviceMsg').textContent='Could not add service: '+e.message;}
+};
+
+async function loadServices(){
+ try{
+  const snap=await getDocs(collection(db,'services'));
+  $('serviceCount').textContent=snap.size;
+  $('serviceList').innerHTML='';
+  if(snap.empty){$('serviceList').textContent='No services added yet.';return;}
+  snap.forEach(d=>{
+   const x=d.data();
+   const div=document.createElement('div');
+   div.className='item';
+   const title=document.createElement('b');
+   title.textContent=x.name||'Unnamed Service';
+   const detail=document.createElement('p');
+   detail.className='muted';
+   detail.textContent=(x.platform||'')+' | ₹'+(x.price??0)+' | Quantity: '+(x.quantity??0)+' | '+(x.status||'active');
+   const remove=document.createElement('button');
+   remove.textContent='DELETE';
+   remove.onclick=async()=>{
+    if(!confirm('Delete this service?'))return;
+    try{await deleteDoc(doc(db,'services',d.id));await loadServices();}
+    catch(e){alert('Delete failed: '+e.message);}
+   };
+   div.append(title,detail,remove);
+   $('serviceList').append(div);
+  });
+ }catch(e){$('serviceList').textContent='Services could not load: '+e.message;}
+}
+
+async function loadOrders(){
+ try{
+  const snap=await getDocs(collection(db,'orders'));
+  $('orderCount').textContent=snap.size;
+  $('orderList').innerHTML='';
+  if(snap.empty){$('orderList').textContent='No orders found.';return;}
+  snap.forEach(d=>{
+   const x=d.data();
+   const div=document.createElement('div');
+   div.className='item';
+   const info=document.createElement('p');
+   info.textContent='Order ID: '+d.id+' | Service: '+(x.serviceName||x.service||'Not specified')+' | Status: '+(x.status||'pending');
+   const pending=document.createElement('button');
+   pending.textContent='MARK COMPLETED';
+   pending.onclick=async()=>{
+    try{await updateDoc(doc(db,'orders',d.id),{status:'completed',updatedAt:serverTimestamp()});await loadOrders();}
+    catch(e){alert('Update failed: '+e.message);}
+   };
+   div.append(info,pending);
+   $('orderList').append(div);
+  });
+ }catch(e){$('orderList').textContent='Orders unavailable: '+e.message;}
+}
+
+async function loadCustomers(){
+ try{
+  const snap=await getDocs(collection(db,'users'));
+  $('customerCount').textContent=snap.size;
+  $('customerList').innerHTML='';
+  if(snap.empty){$('customerList').textContent='No customers found.';return;}
+  snap.forEach(d=>{
+   const x=d.data();
+   if(x.role==='superadmin')return;
+   const div=document.createElement('div');
+   div.className='item';
+   div.textContent=(x.name||'Customer')+' | '+(x.email||'No email')+' | '+(x.status||'unknown');
+   $('customerList').append(div);
+  });
+ }catch(e){$('customerList').textContent='Customer list unavailable: '+e.message;}
+}
+
+async function loadReferral(){
+ try{
+  const snap=await getDoc(doc(db,'settings','referral'));
+  if(snap.exists()){
+   const x=snap.data();
+   $('referrerBonus').value=x.referrerBonus??5;
+   $('friendBonus').value=x.friendBonus??5;
+  }
+ }catch(e){$('referralMsg').textContent='Could not load settings: '+e.message;}
+}
+
+window.saveReferral=async()=>{
+ const a=Number($('referrerBonus').value);
+ const b=Number($('friendBonus').value);
+ if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){
+  $('referralMsg').textContent='Enter valid bonus amounts.';
+  return;
+ }
+ try{
+  await setDoc(doc(db,'settings','referral'),{
+   referrerBonus:a,friendBonus:b,updatedAt:serverTimestamp()
+  },{merge:true});
+  $('referralMsg').textContent='Referral settings saved.';
+ }catch(e){$('referralMsg').textContent='Could not save: '+e.message;}
+};
+</script>
+</body>
+ </html>
+ 
