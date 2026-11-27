@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SATYAM TREDAR PANNEL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif}
+:root{--gold:#e8bd58;--dark:#101010}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#111;border-bottom:1px solid #9c762d}
+.logo{font-size:21px;font-weight:bold;color:var(--gold)}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+button{background:linear-gradient(135deg,#f7d77d,#b88627);border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer;color:#111}
+.hero{padding:75px 7%;min-height:430px;display:flex;align-items:center;background:radial-gradient(circle at 80% 50%,#44300e,#080808 60%)}
+.hero h1{font-size:48px;color:var(--gold);margin-bottom:18px}
+.hero p{color:#ccc;line-height:1.8;max-width:520px;margin-bottom:25px}
+section{padding:55px 7%}
+.heading{text-align:center;color:var(--gold);font-size:30px;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:#151515;border:1px solid #493919;border-radius:14px;padding:24px;text-align:center;box-shadow:0 5px 20px #000}
+.card h3{color:var(--gold);margin:12px 0}
+.card p{color:#bbb;line-height:1.7;font-size:14px}
+.price{font-size:25px;color:var(--gold);margin:15px}
+.dashboard{background:#111;border:1px solid #493919;border-radius:15px;padding:25px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px}
+.stat{background:#1b1b1b;padding:20px;border-radius:10px}
+.stat h2{color:var(--gold);margin-top:12px}
+input,textarea,select{width:100%;padding:13px;margin:9px 0;background:#171717;color:white;border:1px solid #8b6a2d;border-radius:6px}
+footer{text-align:center;background:#111;padding:30px;color:#aaa;border-top:1px solid #493919}
+.stars{color:var(--gold);font-size:25px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modalbox{background:#151515;border:1px solid var(--gold);padding:25px;border-radius:14px;width:100%;max-width:380px}
+.close{float:right;color:var(--gold);cursor:pointer;font-size:24px}
+#message{color:var(--gold);margin-top:12px}
+@media(max-width:650px){
+ header{flex-wrap:wrap;gap:15px}
+ nav{width:100%;display:flex;flex-wrap:wrap;gap:12px}
+ .hero{padding:55px 7%}
+ .hero h1{font-size:34px}
+ section{padding:40px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">👑 SATYAM TREDAR PANNEL</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#vip">VIP</a>
+<a href="#wallet">Wallet</a>
+<a href="#reviews">Reviews</a>
+<button onclick="openLogin()">Login</button>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div>
+<h1>WELCOME TO<br>SATYAM TREDAR PANNEL</h1>
+<p>Your Success, Our Priority. Experience premium services, exclusive membership, special offers and a powerful customer platform.</p>
+<button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">GET STARTED →</button>
+</div>
+</div>
+
+<section id="services">
+<h2 class="heading">OUR SERVICES</h2>
+<div class="grid">
+<div class="card"><h3>⚡ Premium Services</h3><p>Explore our premium services and available offers.</p></div>
+<div class="card"><h3>🎁 Special Offers</h3><p>Discover exclusive deals and limited-time promotions.</p></div>
+<div class="card"><h3>💎 VIP Benefits</h3><p>Enjoy special membership benefits and privileges.</p></div>
+<div class="card"><h3>🤝 Customer Support</h3><p>Get assistance whenever you need help.</p></div>
+</div>
+</section>
+
+<section id="vip">
+<h2 class="heading">VIP MEMBERSHIP</h2>
+<div class="grid">
+<div class="card"><h3>🥈 SILVER</h3><p>Basic VIP benefits</p><div class="price">₹ --</div><button onclick="choose('Silver')">Select Plan</button></div>
+<div class="card"><h3>🥇 GOLD</h3><p>Exclusive Gold benefits</p><div class="price">₹ --</div><button onclick="choose('Gold')">Select Plan</button></div>
+<div class="card"><h3>💎 DIAMOND</h3><p>Premium Diamond benefits</p><div class="price">₹ --</div><button onclick="choose('Diamond')">Select Plan</button></div>
+</div>
+<p style="text-align:center;color:#aaa;margin-top:20px">Membership prices and benefits will be configured by Admin.</p>
+</section>
+
+<section id="wallet">
+<h2 class="heading">CUSTOMER WALLET</h2>
+<div class="dashboard">
+<div class="stats">
+<div class="stat">Wallet Balance<h2>₹ 0.00</h2></div>
+<div class="stat">Referral Rewards<h2>₹ 0.00</h2></div>
+<div class="stat">Transactions<h2>0</h2></div>
+</div>
+<p style="color:#aaa;margin-top:20px">Your wallet and referral history will appear here after account integration.</p>
+</div>
+</section>
+
+<section id="reviews">
+<h2 class="heading">CUSTOMER REVIEWS</h2>
+<div class="grid">
+<div class="card"><h3>⭐ Customer Feedback</h3>
+<p>Share your experience with us.</p>
+<div class="stars" onclick="rate(event)">★★★★★</div>
+<textarea id="reviewText" placeholder="Write your review..."></textarea>
+<button onclick="submitReview()">Submit Review</button>
+<p id="reviewMessage"></p>
+</div>
+<div class="card"><h3>OUR PROMISE</h3><p>We value your feedback and continuously work to improve our services.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="heading">CONTACT US</h2>
+<div class="card">
+<p>Need help? Contact our support team.</p>
+<input placeholder="Your Name">
+<input placeholder="Your Email">
+<textarea placeholder="Your Message"></textarea>
+<button onclick="alert('Contact form needs backend integration.')">Send Message</button>
+</div>
+</section>
+
+<footer>
+<h3 style="color:#e8bd58">👑 SATYAM TREDAR PANNEL</h3>
+<p style="margin:12px">Your Success, Our Priority</p>
+<p>© 2026 SATYAM TREDAR PANNEL. All Rights Reserved.</p>
+</footer>
+
+<div class="modal" id="loginModal">
+<div class="modalbox">
+<span class="close" onclick="closeLogin()">×</span>
+<h2 style="color:#e8bd58;margin-bottom:20px">ACCOUNT LOGIN</h2>
+<input id="email" type="email" placeholder="Enter Email">
+<input id="password" type="password" placeholder="Enter Password">
+<button onclick="login()">Login</button>
+<p id="message"></p>
+<p style="color:#aaa;font-size:12px;margin-top:15px">Demo login interface. Secure authentication will be connected to the backend.</p>
+</div>
+</div>
+
+<script>
+function openLogin(){
+document.getElementById('loginModal').style.display='flex';
+}
+function closeLogin(){
+document.getElementById('loginModal').style.display='none';
+}
+function login(){
+document.getElementById('message').innerText=
+'Login system is not connected yet. Please wait for backend setup.';
+}
+function choose(plan){
+alert(plan+' Membership selected. Admin pricing and payment setup is pending.');
+}
+let selectedRating=5;
+function rate(e){
+let stars=e.currentTarget;
+let rect=stars.getBoundingClientRect();
+selectedRating=Math.max(1,Math.min(5,Math.ceil((e.clientX-rect.left)/rect.width*5)));
+stars.innerText='★'.repeat(selectedRating)+'☆'.repeat(5-selectedRating);
+}
+function submitReview(){
+let text=document.getElementById('reviewText').value.trim();
+if(!text){
+document.getElementById('reviewMessage').innerText='Please write a review first.';
+return;
+}
+document.getElementById('reviewMessage').innerText='Review demo submitted. Backend storage is pending.';
+document.getElementById('reviewText').value='';
+}
+</script>
+</body>
+  </html>
+  
