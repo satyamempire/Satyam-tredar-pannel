@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SATYAM TREDAR PANNEL | Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#fff;font:15px Arial;padding:20px}.wrap{max-width:950px;margin:auto}.top,.box{background:#151515;border:1px solid #806027;border-radius:12px;padding:20px;margin-bottom:16px}.gold{color:#e8bd58}button{background:linear-gradient(135deg,#f7d77d,#b88627);border:0;padding:11px 16px;border-radius:6px;font-weight:bold;margin:5px;cursor:pointer}input{padding:12px;background:#111;color:white;border:1px solid #806027;border-radius:6px;width:100%;margin:7px 0}#msg{color:#e8bd58;white-space:pre-wrap}.muted{color:#aaa}
+</style></head><body><div class="wrap">
+<div class="top"><h1 class="gold">👑 SATYAM TREDAR PANNEL — SUPER ADMIN</h1><p class="muted">Secure administrator dashboard</p></div>
+<div class="box" id="loading">Checking your account...</div>
+<div class="box" id="dashboard" hidden><h2 class="gold">Welcome, <span id="adminName">Admin</span></h2><p id="adminEmail"></p><p class="muted">You are signed in as Super Admin.</p><button id="logout">Logout</button>
+<h3 class="gold">Website data overview</h3><p class="muted">Dashboard sections can be connected as the matching website collections and server-side workflows are implemented.</p>
+<div id="msg"></div></div>
+</div>
+<script type="module">
+import {auth,db,onAuthStateChanged,signOut,doc,getDoc} from './firebase.js';
+const loading=document.getElementById('loading'),dashboard=document.getElementById('dashboard'),msg=document.getElementById('msg');
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.href='index.html';return;}
+ try{
+  const snap=await getDoc(doc(db,'users',user.uid));
+  if(!snap.exists()||snap.data().role!=='superadmin'||snap.data().status!=='active'){await signOut(auth);loading.textContent='Access denied. Super Admin account required.';return;}
+  document.getElementById('adminName').textContent=snap.data().name||'Super Admin';
+  document.getElementById('adminEmail').textContent=user.email||'';
+  loading.hidden=true;dashboard.hidden=false;
+ }catch(e){loading.textContent='Could not verify admin access: '+e.message;}
+});
+document.getElementById('logout').addEventListener('click',async()=>{await signOut(auth);location.href='index.html';});
+</script></body></html>
