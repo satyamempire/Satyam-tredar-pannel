@@ -9,80 +9,80 @@
 :root{--gold:#e8bd58;--bg:#080808;--card:#151515}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:white;font-family:Arial,sans-serif}
-.logo,h1,h2,h3{color:var(--gold)}
-header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 6%;background:#111;border-bottom:1px solid #9c762d;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:bold}
-nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1,h2,h3,.logo{color:var(--gold)}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 5%;background:#111;border-bottom:1px solid #9c762d;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:bold}
+nav{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
 a{color:white;text-decoration:none}
-button{background:linear-gradient(135deg,#f7d77d,#b88627);border:0;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer;color:#111}
-input,textarea{width:100%;padding:13px;margin:8px 0;background:#171717;color:white;border:1px solid #8b6a2d;border-radius:6px}
-#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 30%,#44300e,#080808 65%)}
-.loginBox{width:100%;max-width:410px;background:#151515;border:1px solid var(--gold);border-radius:16px;padding:28px;box-shadow:0 0 30px #000}
-.loginBox h1{text-align:center;font-size:25px;margin-bottom:8px}
-.loginBox .sub{text-align:center;color:#aaa;margin-bottom:22px;font-size:14px}
-.loginBox button{width:100%;margin-top:12px}
+button{background:linear-gradient(135deg,#f7d77d,#b88627);border:0;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer;color:#111}
+input{width:100%;padding:13px;margin:8px 0;background:#171717;color:white;border:1px solid #8b6a2d;border-radius:6px}
+#loading,#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center}
+#loading{color:var(--gold)}
+#loginPage{padding:20px;background:radial-gradient(circle at 50% 30%,#44300e,#080808 65%)}
+.loginBox{width:100%;max-width:420px;background:#151515;border:1px solid var(--gold);border-radius:16px;padding:27px}
+.loginBox h1{text-align:center;font-size:23px;margin-bottom:10px}
+.sub{text-align:center;color:#aaa;margin-bottom:18px}
+.loginBox button{width:100%;margin-top:10px}
 .switch{background:transparent;color:var(--gold);border:1px solid #8b6a2d}
-#authMessage{color:var(--gold);min-height:24px;margin-top:14px;font-size:14px;overflow-wrap:anywhere}
-#loading{min-height:100vh;display:flex;align-items:center;justify-content:center;color:var(--gold)}
-.hero{padding:75px 7%;min-height:390px;display:flex;align-items:center;background:radial-gradient(circle at 80% 50%,#44300e,#080808 60%)}
-.hero h1{font-size:clamp(32px,6vw,50px);margin-bottom:18px}
-.hero p{color:#ccc;line-height:1.8;max-width:560px;margin-bottom:24px}
-section{padding:52px 7%}
-.heading{text-align:center;font-size:30px;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card,.panel{background:var(--card);border:1px solid #493919;border-radius:14px;padding:23px;text-align:center}
-.card h3{margin:10px 0}
-.card p{color:#bbb;line-height:1.7;font-size:14px}
-.price{font-size:25px;color:var(--gold);margin:15px}
+#authMessage{color:var(--gold);min-height:25px;margin-top:12px;overflow-wrap:anywhere;font-size:14px}
+.hero{padding:65px 7%;min-height:350px;background:radial-gradient(circle at 80% 50%,#44300e,#080808 60%);display:flex;align-items:center}
+.hero h1{font-size:clamp(30px,6vw,48px);margin-bottom:15px}
+.hero p{color:#ccc;line-height:1.8;max-width:600px;margin-bottom:20px}
+section{padding:48px 7%}
+.heading{text-align:center;font-size:28px;margin-bottom:28px}
+.subheading{color:#aaa;text-align:center;margin:-15px 0 25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
+.card,.panel{background:var(--card);border:1px solid #493919;border-radius:13px;padding:21px;text-align:center}
+.card h3{margin:9px 0}
+.card p{color:#bbb;font-size:14px;line-height:1.7;margin-bottom:13px}
+.card button{margin-top:8px}
+.icon{font-size:30px}
+.serviceGroup{margin-bottom:35px}
+.serviceGroup h3{margin-bottom:15px;color:var(--gold)}
+.refcode{font-size:22px;color:var(--gold);font-weight:bold;letter-spacing:2px;margin:15px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
-.stat{background:#1b1b1b;padding:18px;border-radius:10px;color:#bbb}
+.stat{background:#202020;padding:17px;border-radius:9px;color:#bbb}
 .stat b{display:block;color:var(--gold);font-size:22px;margin-top:8px}
+.note{color:#aaa;font-size:13px;line-height:1.7;margin-top:15px}
 footer{text-align:center;background:#111;padding:28px;color:#aaa;border-top:1px solid #493919}
-@media(max-width:600px){
- header{padding:16px 5%}
- nav{width:100%}
- .hero{padding:55px 7%}
-}
+@media(max-width:600px){header{padding:15px 4%}nav{width:100%;gap:12px}.hero{padding:48px 7%}section{padding:40px 5%}}
 </style>
 </head>
 <body>
 
 <div id="loading">Loading SATYAM TREDAR PANNEL...</div>
 
-<!-- FIRST SCREEN: LOGIN / REGISTER -->
 <div id="loginPage" style="display:none">
  <div class="loginBox">
   <h1>👑 SATYAM TREDAR PANNEL</h1>
-  <p class="sub">Welcome! Login to continue</p>
+  <p class="sub" id="authHeading">Welcome! Login to continue</p>
 
   <div id="nameArea" style="display:none">
    <input id="fullName" placeholder="Your Full Name">
+   <input id="referralInput" placeholder="Referral Code (Optional)">
   </div>
 
-  <input id="authEmail" type="email" placeholder="Email Address" autocomplete="email">
-  <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+  <input id="authEmail" type="email" placeholder="Email Address">
+  <input id="authPassword" type="password" placeholder="Password (minimum 6 characters)">
 
   <button id="loginButton" onclick="loginUser()">LOGIN</button>
-  <button id="registerButton" class="switch" onclick="registerUser()">CREATE NEW ACCOUNT</button>
-
+  <button id="registerButton" class="switch" onclick="showRegister()">CREATE NEW ACCOUNT</button>
+  <button id="createButton" onclick="registerUser()" style="display:none">REGISTER NOW</button>
+  <button id="backButton" class="switch" onclick="showLoginMode()" style="display:none">BACK TO LOGIN</button>
   <p id="authMessage"></p>
-  <p style="color:#888;font-size:12px;text-align:center;margin-top:12px">
-   Secure Customer Login
-  </p>
+  <p class="note" style="text-align:center">Secure Customer Login</p>
  </div>
 </div>
 
-<!-- SECOND SCREEN: MAIN WEBSITE -->
 <div id="siteApp" style="display:none">
-
 <header>
  <div class="logo">👑 SATYAM TREDAR PANNEL</div>
  <nav>
   <a href="#home">Home</a>
   <a href="#services">Services</a>
-  <a href="#vip">VIP</a>
+  <a href="#referral">Refer & Earn</a>
   <a href="#wallet">Wallet</a>
-  <a href="#reviews">Reviews</a>
+  <a href="#orders">Orders</a>
   <button onclick="logoutUser()">LOGOUT</button>
  </nav>
 </header>
@@ -90,34 +90,65 @@ footer{text-align:center;background:#111;padding:28px;color:#aaa;border-top:1px 
 <div class="hero" id="home">
  <div>
   <h1>WELCOME TO<br>SATYAM TREDAR PANNEL</h1>
-  <p>Your Success, Our Priority. Explore services, membership benefits, offers and your customer account.</p>
-  <button onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">
-   GET STARTED →
-  </button>
+  <p>Your Success, Our Priority. Explore Instagram, YouTube and Facebook services from one place.</p>
+  <button onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">EXPLORE SERVICES →</button>
  </div>
 </div>
 
 <section id="services">
- <h2 class="heading">OUR SERVICES</h2>
- <div class="grid">
-  <div class="card"><h3>⚡ Premium Services</h3><p>Explore premium services and available offers.</p></div>
-  <div class="card"><h3>🎁 Special Offers</h3><p>Discover exclusive deals and promotions.</p></div>
-  <div class="card"><h3>💎 VIP Benefits</h3><p>Enjoy membership benefits and privileges.</p></div>
-  <div class="card"><h3>🤝 Customer Support</h3><p>Get assistance whenever you need help.</p></div>
+ <h2 class="heading">OUR SOCIAL MEDIA SERVICES</h2>
+ <p class="subheading">Choose your platform and service</p>
+
+ <div class="serviceGroup">
+  <h3>📸 INSTAGRAM SERVICES</h3>
+  <div class="grid">
+   <div class="card"><div class="icon">👥</div><h3>Instagram Followers</h3><p>Instagram follower services</p><button onclick="requestService('Instagram Followers')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">❤️</div><h3>Instagram Likes</h3><p>Instagram post likes services</p><button onclick="requestService('Instagram Likes')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">▶️</div><h3>Instagram Views</h3><p>Instagram video views services</p><button onclick="requestService('Instagram Views')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">💬</div><h3>Instagram Comments</h3><p>Instagram comments services</p><button onclick="requestService('Instagram Comments')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">🎬</div><h3>Reels Views</h3><p>Instagram reels views services</p><button onclick="requestService('Instagram Reels Views')">ORDER NOW</button></div>
+  </div>
  </div>
+
+ <div class="serviceGroup">
+  <h3>▶️ YOUTUBE SERVICES</h3>
+  <div class="grid">
+   <div class="card"><div class="icon">👥</div><h3>YouTube Subscribers</h3><p>YouTube subscriber services</p><button onclick="requestService('YouTube Subscribers')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">▶️</div><h3>YouTube Views</h3><p>YouTube video views services</p><button onclick="requestService('YouTube Views')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">👍</div><h3>YouTube Likes</h3><p>YouTube likes services</p><button onclick="requestService('YouTube Likes')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">💬</div><h3>YouTube Comments</h3><p>YouTube comments services</p><button onclick="requestService('YouTube Comments')">ORDER NOW</button></div>
+  </div>
+ </div>
+
+ <div class="serviceGroup">
+  <h3>📘 FACEBOOK SERVICES</h3>
+  <div class="grid">
+   <div class="card"><div class="icon">👥</div><h3>Facebook Followers</h3><p>Facebook follower services</p><button onclick="requestService('Facebook Followers')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">👍</div><h3>Facebook Page Likes</h3><p>Page likes services</p><button onclick="requestService('Facebook Page Likes')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">❤️</div><h3>Facebook Post Likes</h3><p>Post likes services</p><button onclick="requestService('Facebook Post Likes')">ORDER NOW</button></div>
+   <div class="card"><div class="icon">▶️</div><h3>Facebook Video Views</h3><p>Video views services</p><button onclick="requestService('Facebook Video Views')">ORDER NOW</button></div>
+  </div>
+ </div>
+ <p class="note">Service prices, availability and order processing will be connected to the Admin Panel. Use only services that comply with each platform's terms.</p>
 </section>
 
-<section id="vip">
- <h2 class="heading">VIP MEMBERSHIP</h2>
- <div class="grid">
-  <div class="card"><h3>🥈 SILVER</h3><p>Basic VIP benefits</p><div class="price">Price on request</div><button onclick="alert('VIP Silver selected')">SELECT PLAN</button></div>
-  <div class="card"><h3>🥇 GOLD</h3><p>Exclusive Gold benefits</p><div class="price">Price on request</div><button onclick="alert('VIP Gold selected')">SELECT PLAN</button></div>
-  <div class="card"><h3>💎 DIAMOND</h3><p>Premium Diamond benefits</p><div class="price">Price on request</div><button onclick="alert('VIP Diamond selected')">SELECT PLAN</button></div>
+<section id="referral">
+ <h2 class="heading">🤝 REFER & EARN</h2>
+ <div class="panel">
+  <h3>Invite Your Friends</h3>
+  <p class="note">Share your referral code with your friends.</p>
+  <div class="refcode" id="myReferralCode">Loading...</div>
+  <button onclick="copyReferral()">COPY REFERRAL CODE</button>
+  <div class="stats">
+   <div class="stat">Your Referral Bonus<b>₹5</b></div>
+   <div class="stat">Friend Bonus<b>₹5</b></div>
+  </div>
+  <p class="note">₹5 bonus for you and ₹5 for your friend after successful referral verification and approval. Bonus is not credited automatically by this starter page.</p>
  </div>
 </section>
 
 <section id="wallet">
- <h2 class="heading">CUSTOMER WALLET</h2>
+ <h2 class="heading">MY WALLET</h2>
  <div class="panel">
   <p>Welcome to your customer wallet.</p>
   <div class="stats">
@@ -125,23 +156,31 @@ footer{text-align:center;background:#111;padding:28px;color:#aaa;border-top:1px 
    <div class="stat">Referral Rewards<b>₹0</b></div>
    <div class="stat">Transactions<b>0</b></div>
   </div>
+  <p class="note">Wallet balance and transaction history will be connected to the secure wallet system.</p>
  </div>
 </section>
 
-<section id="reviews">
- <h2 class="heading">CUSTOMER REVIEWS</h2>
- <div class="grid">
-  <div class="card"><h3>⭐ Share Feedback</h3><p>Thank you for being our customer.</p></div>
-  <div class="card"><h3>OUR PROMISE</h3><p>We value customer feedback and continuously work to improve.</p></div>
+<section id="orders">
+ <h2 class="heading">MY ORDERS</h2>
+ <div class="panel">
+  <h3>📦 Your Orders</h3>
+  <p class="note">Your order history and order status will appear here after the order system is connected.</p>
+ </div>
+</section>
+
+<section id="profile">
+ <h2 class="heading">MY PROFILE</h2>
+ <div class="panel">
+  <p id="profileEmail">Customer account</p>
+  <p class="note">Your account is protected by secure login.</p>
  </div>
 </section>
 
 <footer>
- <h3 class="heading">👑 SATYAM TREDAR PANNEL</h3>
- <p>Your Success, Our Priority</p>
+ <h3>SATYAM TREDAR PANNEL</h3>
+ <p style="margin-top:10px">Your Success, Our Priority</p>
  <p style="margin-top:12px">© 2026 SATYAM TREDAR PANNEL. All Rights Reserved.</p>
 </footer>
-
 </div>
 
 <script type="module">
@@ -153,6 +192,8 @@ import {
 } from './firebase.js';
 
 const $ = id => document.getElementById(id);
+let currentUser = null;
+let currentReferralCode = '';
 
 function showLogin(message=''){
  $('loading').style.display='none';
@@ -161,19 +202,40 @@ function showLogin(message=''){
  $('authMessage').textContent=message;
 }
 
-function showWebsite(){
+function showWebsite(user,data){
  $('loading').style.display='none';
  $('loginPage').style.display='none';
  $('siteApp').style.display='block';
+ currentUser=user;
+ currentReferralCode=data.referralCode || ('SATYAM'+user.uid.slice(0,8).toUpperCase());
+ $('myReferralCode').textContent=currentReferralCode;
+ $('profileEmail').textContent=data.name+' | '+user.email;
 }
+
+window.showRegister=()=>{
+ $('nameArea').style.display='block';
+ $('loginButton').style.display='none';
+ $('registerButton').style.display='none';
+ $('createButton').style.display='block';
+ $('backButton').style.display='block';
+ $('authHeading').textContent='Create Your New Account';
+ $('authMessage').textContent='';
+};
+
+window.showLoginMode=()=>{
+ $('nameArea').style.display='none';
+ $('loginButton').style.display='block';
+ $('registerButton').style.display='block';
+ $('createButton').style.display='none';
+ $('backButton').style.display='none';
+ $('authHeading').textContent='Welcome! Login to continue';
+ $('authMessage').textContent='';
+};
 
 window.loginUser=async()=>{
  const email=$('authEmail').value.trim();
  const password=$('authPassword').value;
- if(!email||!password){
-  $('authMessage').textContent='Enter your email and password.';
-  return;
- }
+ if(!email||!password){$('authMessage').textContent='Enter email and password.';return;}
  $('authMessage').textContent='Please wait...';
  try{
   await signInWithEmailAndPassword(auth,email,password);
@@ -186,28 +248,25 @@ window.registerUser=async()=>{
  const name=$('fullName').value.trim();
  const email=$('authEmail').value.trim();
  const password=$('authPassword').value;
-
- if(!$('nameArea').style.display || $('nameArea').style.display==='none'){
-  $('nameArea').style.display='block';
-  $('loginButton').style.display='none';
-  $('authMessage').textContent='Enter your name, email and password, then tap Create Account again.';
-  return;
- }
+ const referredBy=$('referralInput').value.trim().toUpperCase();
 
  if(!name||!email||password.length<6){
-  $('authMessage').textContent='Enter your name, valid email and password (minimum 6 characters).';
+  $('authMessage').textContent='Enter name, valid email and password (minimum 6 characters).';
   return;
  }
 
  $('authMessage').textContent='Creating account...';
-
  try{
   const cred=await createUserWithEmailAndPassword(auth,email,password);
+  const referralCode='SATYAM'+cred.user.uid.slice(0,8).toUpperCase();
+
   await setDoc(doc(db,'users',cred.user.uid),{
    name:name,
    email:email,
    role:'customer',
    status:'active',
+   referralCode:referralCode,
+   referredBy:referredBy || null,
    createdAt:serverTimestamp()
   });
  }catch(error){
@@ -215,61 +274,59 @@ window.registerUser=async()=>{
  }
 };
 
-window.logoutUser=async()=>{
+window.copyReferral=async()=>{
  try{
-  await signOut(auth);
+  await navigator.clipboard.writeText(currentReferralCode);
+  alert('Referral code copied: '+currentReferralCode);
  }catch(error){
-  alert(error.message);
+  alert('Your referral code is: '+currentReferralCode);
  }
+};
+
+window.requestService=(service)=>{
+ alert(service+' selected. Online ordering and prices will be activated after the Admin Panel connection.');
+};
+
+window.logoutUser=async()=>{
+ try{await signOut(auth);}
+ catch(error){alert(error.message);}
 };
 
 onAuthStateChanged(auth,async user=>{
  if(!user){
-  $('nameArea').style.display='none';
-  $('loginButton').style.display='block';
+  currentUser=null;
   showLogin();
   return;
  }
-
  try{
   const snap=await getDoc(doc(db,'users',user.uid));
-
   if(!snap.exists()){
    await signOut(auth);
-   showLogin('Your account profile was not found. Please contact support.');
+   showLogin('Account profile not found. Please contact support.');
    return;
   }
-
   const data=snap.data();
-
   if(data.status!=='active'){
    await signOut(auth);
    showLogin('Your account is not active. Please contact support.');
    return;
   }
-
   if(data.role==='superadmin'){
    location.replace('admin.html');
    return;
   }
-
   if(data.role!=='customer'){
    await signOut(auth);
    showLogin('Account access is not permitted.');
    return;
   }
-
-  showWebsite();
-
+  showWebsite(user,data);
  }catch(error){
   $('loading').style.display='none';
-  $('loginPage').style.display='flex';
-  $('siteApp').style.display='none';
-  $('authMessage').textContent='Could not verify account: '+error.message;
+  showLogin('Could not verify account: '+error.message);
  }
 });
 </script>
-
 </body>
- </html>
- 
+                                                                                                                                                                               </html>
+                                                                                                                                                                         
