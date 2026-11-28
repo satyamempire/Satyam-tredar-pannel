@@ -169,6 +169,10 @@ function showDashboard(user,data){
 
 async function verifyAdmin(user){
  const snap=await getDoc(doc(db,'users',user.uid));
+
+ console.log("ADMIN UID:",user.uid);
+ console.log("PROFILE EXISTS:",snap.exists());
+
  if(!snap.exists())throw new Error('Admin profile not found.');
  const data=snap.data();
  if(data.role!=='superadmin'||data.status!=='active'){
@@ -188,6 +192,7 @@ window.adminLogin=async()=>{
   const data=await verifyAdmin(result.user);
   showDashboard(result.user,data);
  }catch(e){
+  console.error("ADMIN LOGIN ERROR:",e);
   if(auth.currentUser){
    try{await signOut(auth);}catch(_){}
   }
@@ -209,6 +214,7 @@ onAuthStateChanged(auth,async user=>{
   const data=await verifyAdmin(user);
   showDashboard(user,data);
  }catch(e){
+  console.error("AUTH STATE ERROR:",e);
   await signOut(auth);
   showLogin('Access denied: '+e.message);
  }
@@ -348,5 +354,5 @@ window.saveReferral=async()=>{
 };
 </script>
 </body>
- </html>
- 
+                                                            </html>
+   
